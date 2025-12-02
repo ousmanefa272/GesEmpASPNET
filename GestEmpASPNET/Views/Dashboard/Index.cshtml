@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var totalEmp = ViewData["TotalEmployes"];
+    var totalDep = ViewData["TotalDepartements"];
+    var employes = ViewData["Employes"] as List<Models.Employe>;
+    var departements = ViewData["Departements"] as List<Models.Departement>;
+}
+
+<h1 class="text-center mb-4">Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Employés</h5>
+                <p class="card-text display-4">@totalEmp</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Départements</h5>
+                <p class="card-text display-4">@totalDep</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Liste des Employés</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Poste</th>
+            <th>Salaire</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (employes != null && employes.Any())
+        {
+            int i = 1;
+            foreach (var emp in employes)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@emp.Nom</td>
+                    <td>@emp.Poste</td>
+                    <td>@emp.Salaire</td>
+                </tr>
+                i++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">Aucun employé trouvé</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Liste des Départements</h3>
+<ul>
+    @if (departements != null && departements.Any())
+    {
+        foreach (var dep in departements)
+        {
+            <li>@dep.Nom</li>
+        }
+    }
+    else
+    {
+        <li>Aucun département trouvé</li>
+    }
+</ul>
